@@ -657,15 +657,117 @@
       white-space: nowrap;
     }
 
-    /* Live Preview Widget Styles */
+    /* Live Preview Widget Styles (Synced with 60fps Studio Glass v2) */
     .preview-stage {
-      background: #0E0E13;
+      background: #0D0D12;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 18px;
+      position: relative;
+      overflow: hidden;
     }
     .pv-pane { display: none; }
-    .pv-pane.active { display: block; animation: fadeIn 0.22s ease; }
+    .pv-pane.active { display: block; animation: pvIn 0.34s cubic-bezier(.22,1,.36,1) both; }
+    .pv-glass {
+      position: relative;
+      background: linear-gradient(165deg, rgba(24,24,33,.97) 0%, rgba(12,12,17,.99) 100%);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 20px 44px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.09);
+      overflow: hidden;
+    }
+    .pv-glass.scan::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rec), var(--amber), transparent);
+      animation: scanBar 3.4s cubic-bezier(.4,0,.2,1) infinite;
+    }
+    .pv-prog {
+      position: relative;
+      height: 11px;
+      background: #161620;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .pv-fill {
+      position: relative;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rec), var(--amber));
+      box-shadow: 0 0 14px rgba(225,29,72,.5);
+      overflow: hidden;
+    }
+    .pv-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+      animation: scanBar 2.4s cubic-bezier(.4,0,.2,1) infinite;
+    }
+    .pv-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .pv-eq i {
+      width: 2.5px;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--rec-soft);
+      display: block;
+      transform-origin: bottom;
+      animation: waveBar 1.05s ease-in-out infinite;
+    }
+    .pv-eq i:nth-child(2) { animation-delay: .18s; background: var(--amber); }
+    .pv-eq i:nth-child(3) { animation-delay: .36s; }
+    .pv-av {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--rec), var(--amber));
+      color: #FFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .pv-typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .pv-typing i {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--amber-soft);
+      display: inline-block;
+      animation: pvDot 1.2s ease-in-out infinite;
+    }
+    .pv-typing i:nth-child(2) { animation-delay: .16s; }
+    .pv-typing i:nth-child(3) { animation-delay: .32s; }
+    @keyframes pvIn { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes pvDot { 0%,80%,100% { transform: translateY(0); opacity: .35; } 40% { transform: translateY(-3.5px); opacity: 1; } }
 
     /* Opening & Chuyen Sinh */
     .scene-box {
@@ -1000,48 +1102,58 @@
           </div>
 
           <div class="preview-stage">
-            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);margin-bottom:12px">XEM TRƯỚC GIAO DIỆN CHUYỂN ĐỘNG</div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);margin-bottom:12px">XEM TRƯỚC GIAO DIỆN CHUYỂN ĐỘNG · STUDIO GLASS 60FPS</div>
             <div class="pv-pane active" id="pv1">
-              <div style="background:#14141B;border:1px solid #2A2A38;border-radius:12px;padding:14px">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                  <span style="font-family:var(--font-mono);font-size:11px;color:var(--rec-soft);font-weight:700">● REC · LÃO TỔ 007</span>
+              <div class="pv-glass">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:12px">
+                  <span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;color:#FDA4AF;font-weight:700"><span class="rec-dot"></span>REC · LÃO TỔ 007 <span class="reel" style="width:18px;height:18px;border-width:2px"></span></span>
                   <span class="price-badge">260 ĐTM</span>
                 </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
-                  <div style="background:#1B1B25;padding:9px 10px;border-radius:8px"><small style="display:block;font-size:10px;color:var(--text-dim)">THỜI HẠN CÒN</small><b style="font-size:13px">6 ngày 14 giờ</b></div>
-                  <div style="background:#1B1B25;padding:9px 10px;border-radius:8px"><small style="display:block;font-size:10px;color:var(--text-dim)">HÌNH THÁI 007</small><b style="font-size:13px">Mèo đen đeo tai nghe</b></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px">
+                  <div style="background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);padding:9px 11px;border-radius:10px"><small style="display:block;font-size:10px;color:var(--text-dim)">THỜI HẠN CÒN</small><b style="font-size:13px">6 ngày 14 giờ</b></div>
+                  <div style="background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);padding:9px 11px;border-radius:10px"><small style="display:block;font-size:10px;color:var(--text-dim)">HÌNH THÁI 007</small><b style="font-size:13px">Mèo đen đeo tai nghe</b></div>
                 </div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>Tiến độ Dọn Rác Cẩu Huyết</span><b style="color:var(--amber-soft)">45%</b></div>
-                <div style="height:9px;background:#222230;border-radius:99px;overflow:hidden;margin-bottom:10px"><div style="width:45%;height:100%;background:linear-gradient(90deg,var(--rec),var(--amber))"></div></div>
-                <div style="background:#191219;border-left:3px solid var(--rec);padding:8px 10px;border-radius:6px;font-size:12.5px;color:#E5E7EB"><b>Lão Tổ 007:</b> "Cú vả mặt vừa rồi làm anh tổng tài đơ luôn 5 giây, Lão Tổ cười rớt tai nghe! Cộng nóng 80 ĐTM!"</div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span>Tiến độ Dọn Rác Cẩu Huyết</span><b style="color:var(--amber-soft)">45%</b></div>
+                <div class="pv-prog"><div class="pv-fill" style="width:45%"></div></div>
+                <div style="display:flex;align-items:flex-start;gap:9px;background:linear-gradient(135deg,rgba(225,29,72,.11),rgba(20,16,24,.75));border:1px solid rgba(225,29,72,.28);border-left:3px solid var(--rec);padding:10px 11px;border-radius:10px;font-size:12.5px;color:#ECECF2">
+                  <span class="pv-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <div><b>Lão Tổ 007:</b> Cú vả mặt vừa rồi làm anh tổng tài đơ luôn 5 giây, bản tổ cười rớt tai nghe. Kích hoạt Combo Khoái Chí: tặng mã giảm 50% cửa hàng.</div>
+                </div>
               </div>
             </div>
 
             <div class="pv-pane" id="pv2">
-              <div style="background:#14141B;border:1px solid #2A2A38;border-radius:12px;padding:14px">
-                <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b style="font-size:13.5px">Cô Vợ Thay Thế & Quả Thận</b><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--rec-soft)">AI SLOP SCRIPT</span></div>
-                <div style="background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.4);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12.5px">
-                  <div style="text-decoration:line-through;color:var(--text-dim)">Nguyên chủ khóc lóc ký giấy hiến thận cứu bạch nguyệt quang.</div>
-                  <div style="color:var(--emerald);font-weight:600;margin-top:4px">✓ ĐÃ ĐẬP NÁT: Bóc trần bệnh án cảm cúm nhẹ ngay trước mặt bác sĩ Tần Mặc.</div>
+              <div class="pv-glass scan">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:11px"><b style="font-size:13.5px">Cô Vợ Thay Thế & Quả Thận</b><span style="font-family:var(--font-mono);font-size:10px;color:#FDA4AF;background:rgba(225,29,72,.15);border:1px solid rgba(225,29,72,.35);padding:3px 8px;border-radius:999px">AI SLOP SCRIPT</span></div>
+                <div style="background:linear-gradient(135deg,rgba(225,29,72,.12),rgba(16,185,129,.05));border:1px solid rgba(225,29,72,.42);border-left:3px solid var(--rec);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:12.5px">
+                  <div style="text-decoration:line-through;text-decoration-color:rgba(251,113,133,.8);color:var(--text-dim)">Nguyên chủ khóc lóc ký giấy hiến thận cứu bạch nguyệt quang.</div>
+                  <div style="display:inline-flex;margin-top:6px;padding:3px 8px;border-radius:6px;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.3);color:#6EE7B7;font-size:11.5px;font-weight:600">✓ ĐÃ ĐẬP NÁT · Bóc trần bệnh án cảm cúm nhẹ ngay trước mặt Bác sĩ Tần Mặc.</div>
                 </div>
-                <div style="background:#1A1A24;border:1px solid #2A2A38;border-radius:8px;padding:9px 11px;font-size:12.5px;color:var(--text-muted)">
+                <div style="background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--text-muted)">
                   Lâm Tuyết Nhi giả ngất tại tiệc từ thiện để đổ oan cho nguyên chủ.
                 </div>
               </div>
             </div>
 
             <div class="pv-pane" id="pv3">
-              <div style="background:#14141B;border:1px solid #2A2A38;border-radius:12px;padding:14px">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                  <div><b style="font-size:13px">ON AIR · Kênh #01 Hải Thành</b><div style="font-size:11px;color:var(--rec-soft)">48.290 thính giả đang nghe · Độ cháy 96%</div></div>
-                  <div class="waveform" style="width:46px;height:18px;flex:none"><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="pv-glass">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:11px">
+                  <div>
+                    <span style="display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:700;color:#FDA4AF;background:rgba(225,29,72,.18);border:1px solid rgba(251,113,133,.38);padding:2px 7px;border-radius:999px;margin-bottom:4px">● ON AIR</span>
+                    <div><b style="font-size:13.2px">Kênh #01 Hải Thành</b></div>
+                    <div style="font-size:11px;color:var(--text-muted)">48.290 thính giả · Độ cháy <b style="color:var(--amber-soft)">96%</b></div>
+                  </div>
+                  <div class="waveform" style="width:62px;height:24px;flex:none;padding:4px 7px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
                 </div>
-                <div style="background:#1A1826;border:1px solid #2D2840;border-radius:8px;padding:9px 10px;margin-bottom:7px;font-size:12.5px">
-                  <b style="color:var(--amber-soft)">@NgheAudioThucKhuya:</b> Trời ơi cuối cùng cũng có người vả tỉnh thằng tổng tài dầu mỡ này rồi! Nghe sướng điên!
+                <div style="display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:9px 11px;margin-bottom:8px;font-size:12.3px">
+                  <div class="pv-av">N</div>
+                  <div><b style="color:var(--amber-soft)">@NgheAudioThucKhuya</b> <span style="color:var(--text-dim);font-size:10.5px">· Vừa xong</span><div style="margin-top:3px">Cuối cùng cũng có người vả tỉnh thằng tổng tài dầu mỡ này rồi! Nghe sướng điên!</div></div>
                 </div>
-                <div style="background:#1A1826;border:1px solid #2D2840;border-radius:8px;padding:9px 10px;font-size:12.5px">
-                  <b style="color:var(--amber-soft)">@FanBacSiTan:</b> Nhìn mặt Bác sĩ Tần nhịn cười kìa, đẩy thuyền gấp!
+                <div style="display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:9px 11px;font-size:12.3px">
+                  <div class="pv-av">F</div>
+                  <div><b style="color:var(--amber-soft)">@FanBacSiTan</b> <span style="color:var(--text-dim);font-size:10.5px">· 1 phút trước</span><div style="margin-top:3px">Nhìn mặt Bác sĩ Tần nhịn cười kìa, đẩy thuyền gấp!</div></div>
                 </div>
+                <div class="pv-typing"><span>Nhiều thính giả đang gõ đạn mạc</span><i></i><i></i><i></i></div>
               </div>
             </div>
           </div>
