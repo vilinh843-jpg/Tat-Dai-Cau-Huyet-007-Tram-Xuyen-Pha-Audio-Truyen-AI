@@ -835,9 +835,25 @@
           </div>
         </div>
 
-        <div class="card" id="modeCard" style="margin-bottom:22px;border-left:3px solid var(--amber)">
-          <h3 id="modeTitle">Chế độ Vật Thể Nhỏ Kề Bên (Mặc định)</h3>
-          <p id="modeDesc">Tùy theo thế giới bạn đáp xuống, Lão Tổ 007 sẽ biến thành cuộn băng cassette cũ có đèn REC đỏ chớp nháy, chú mèo đen tí hon đeo tai nghe phòng thu, cây trâm bạc nứt (cổ trang) hoặc bộ đàm mini không cần pin (mạt thế). Chỉ mình bạn nghe thấy giọng cà khịa của hắn.</p>
+        <div class="card" id="modeCard" style="margin-bottom:18px;border-left:3px solid var(--amber)">
+          <h3 id="modeTitle">Bản Thể Mèo Đen & Vật Thể Nhỏ Kề Bên (Mặc định)</h3>
+          <p id="modeDesc">Bản thể thật của Lão Tổ 007 là một <strong>con mèo đen nhỏ đeo tai nghe phòng thu</strong> có đèn REC đỏ chớp nháy, tàng hình với người ngoài. Tùy từng thế giới, 007 có thể giữ dáng mèo đen hoặc đổi vỏ thành cuộn băng cassette, cây trâm bạc nứt (cổ trang) hay bộ đàm mini không pin (mạt thế) — chỉ mình bạn nghe thấy giọng cà khịa của hắn.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:22px;border-left:3px solid var(--rec);background:linear-gradient(135deg,rgba(225,29,72,.08),var(--card))">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px">
+            <div>
+              <h3 style="margin:0 0 4px">Chế Độ Giọng Đọc Lão Tổ 007 (Tùy Chọn)</h3>
+              <p style="font-size:13.5px">Nếu bạn dùng tiện ích đọc giọng trên trình duyệt, chỉ cần bật lệnh <code class="cmd">/songngu zh</code> để riêng giọng Lão Tổ 007 xuất song ngữ Trung (Hán tự) – Việt, rồi dán mô tả chất giọng chuẩn bên dưới vào tiện ích đọc giọng của bạn.</p>
+            </div>
+          </div>
+          <div style="background:#0F0F15;border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-size:13px;color:#E5E7EB;margin-bottom:12px">
+            <strong style="color:var(--amber-soft)">Mô tả chất giọng chuẩn:</strong> <span id="voicePreset">Giọng trầm khàn lười biếng, hơi gắt ngủ và già đời trái ngược hoàn toàn với vẻ ngoài mèo đen nhỏ xíu; nhịp nói gọn sắc, mỉa mai tỉnh rụi, thỉnh thoảng khịt mũi hoặc bật cười khoái chí như đang hóng kịch hay.</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button type="button" class="btn btn-amber" id="btnCopyVoice">Sao chép mô tả chất giọng</button>
+            <button type="button" class="btn btn-secondary" id="btnCopySongNgu">Sao chép lệnh /songngu zh</button>
+          </div>
         </div>
 
         <div class="grid-3" id="shopGrid"></div>
@@ -968,6 +984,7 @@
                 <tr><td><code class="cmd">/kichban</code></td><td>Xem kịch bản gốc bị gạch đỏ những điểm đã phá nát, dàn NPC & hồ sơ thân xác.</td></tr>
                 <tr><td><code class="cmd">/binhluan</code></td><td>Bật sóng audio & xem đạn mạc thính giả phát cuồng vì màn bẻ lái của bạn.</td></tr>
                 <tr><td><code class="cmd">/nsfw đậm|vừa|nhẹ|tắt</code></td><td>Chỉnh 4 nấc thân mật (mặc định <strong>đậm</strong>; tự động Fade-to-Black nếu tuổi khai báo 16–17).</td></tr>
+                <tr><td><code class="cmd">/songngu zh|en|tắt</code></td><td>Bật thoại song ngữ (Hán tự + dịch Việt trong ngoặc) cho riêng giọng Lão Tổ 007 khi nghe giọng đọc (mặc định <strong>tắt</strong>).</td></tr>
                 <tr><td><code class="cmd">/mood</code> · <code class="cmd">/length</code></td><td>Đổi sắc thái (<em>hai-huoc, va-mat, kich-tinh, nong-bong</em>) & độ dài (<em>1, 2, 3</em>).</td></tr>
                 <tr><td><code class="cmd">/tua</code> · <code class="cmd">/recap</code> · <code class="cmd">/noi</code></td><td>Tua thời gian/địa điểm, tóm tắt mạch truyện hoặc viết nối tiếp khi tin bị cắt.</td></tr>
               </tbody>
@@ -1369,6 +1386,8 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 10 mục từ phòng trò ch
     document.getElementById('csPart2').textContent = DATA.csPart2;
     document.getElementById('btnCopyP1').addEventListener('click', () => copyText(DATA.csPart1, 'Chuyển Sinh Phần 1'));
     document.getElementById('btnCopyP2').addEventListener('click', () => copyText(DATA.csPart2, 'Chuyển Sinh Phần 2'));
+    document.getElementById('btnCopyVoice').addEventListener('click', () => copyText(document.getElementById('voicePreset').textContent, 'Mô tả chất giọng Lão Tổ 007'));
+    document.getElementById('btnCopySongNgu').addEventListener('click', () => copyText('/songngu zh', 'Lệnh bật song ngữ /songngu zh'));
   </script>
 </body>
 </html>
