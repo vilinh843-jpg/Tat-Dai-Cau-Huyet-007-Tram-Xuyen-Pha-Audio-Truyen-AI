@@ -841,17 +841,25 @@
         </div>
 
         <div class="card" style="margin-bottom:22px;border-left:3px solid var(--rec);background:linear-gradient(135deg,rgba(225,29,72,.08),var(--card))">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px">
             <div>
-              <h3 style="margin:0 0 4px">Chế Độ Giọng Đọc Lão Tổ 007 (Tùy Chọn)</h3>
-              <p style="font-size:13.5px">Nếu bạn dùng tiện ích đọc giọng trên trình duyệt, chỉ cần bật lệnh <code class="cmd">/songngu zh</code> để riêng giọng Lão Tổ 007 xuất song ngữ Trung (Hán tự) – Việt, rồi dán mô tả chất giọng chuẩn bên dưới vào tiện ích đọc giọng của bạn.</p>
+              <h3 style="margin:0 0 4px">Chế Độ Giọng Đọc Lão Tổ 007 (Tùy Chọn · Mặc Định Tắt)</h3>
+              <p style="font-size:13.5px">Mặc định trò chơi hiển thị <strong>100% tiếng Việt</strong>. Nếu bạn muốn nghe giọng Lão Tổ 007 nói trực tiếp trong phòng trò chuyện, chỉ cần làm theo 4 bước nhanh bên dưới:</p>
             </div>
+            <a href="https://www.facebook.com/share/p/1A5sGgrruT/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="min-height:40px;padding:8px 14px;font-size:13px">Xem bài hướng dẫn cài giọng đọc</a>
           </div>
+          <ol style="margin:0 0 12px;padding-left:20px;font-size:13.5px;color:var(--text-muted);line-height:1.7">
+            <li>Cài tiện ích đọc giọng theo bài hướng dẫn ở nút góc phải.</li>
+            <li>Tạo nhân vật tên <strong style="color:#FFF">Lão Tổ - 007</strong>, chọn mục <strong style="color:#FFF">Nói tiếng: Trung</strong>.</li>
+            <li>Bấm <strong style="color:#FFF">Tìm giọng</strong> &rarr; chọn nhóm <strong style="color:#FFF">Trẻ</strong> &rarr; kéo xuống chọn giọng <code class="cmd">Чен Сяоши</code> <em>(Giọng nam)</em>.</li>
+            <li>Dán mô tả chất giọng bên dưới, rồi gõ <code class="cmd">/songngu zh</code> trong phòng trò chuyện để riêng giọng Lão Tổ 007 chuyển sang Trung (Hán tự) – Việt.</li>
+          </ol>
           <div style="background:#0F0F15;border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-size:13px;color:#E5E7EB;margin-bottom:12px">
             <strong style="color:var(--amber-soft)">Mô tả chất giọng chuẩn:</strong> <span id="voicePreset">Giọng trầm khàn lười biếng, hơi gắt ngủ và già đời trái ngược hoàn toàn với vẻ ngoài mèo đen nhỏ xíu; nhịp nói gọn sắc, mỉa mai tỉnh rụi, thỉnh thoảng khịt mũi hoặc bật cười khoái chí như đang hóng kịch hay.</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px">
             <button type="button" class="btn btn-amber" id="btnCopyVoice">Sao chép mô tả chất giọng</button>
+            <button type="button" class="btn btn-secondary" id="btnCopyVoiceName">Sao chép tên giọng Чен Сяоши</button>
             <button type="button" class="btn btn-secondary" id="btnCopySongNgu">Sao chép lệnh /songngu zh</button>
           </div>
         </div>
@@ -1387,6 +1395,7 @@ Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 10 mục từ phòng trò ch
     document.getElementById('btnCopyP1').addEventListener('click', () => copyText(DATA.csPart1, 'Chuyển Sinh Phần 1'));
     document.getElementById('btnCopyP2').addEventListener('click', () => copyText(DATA.csPart2, 'Chuyển Sinh Phần 2'));
     document.getElementById('btnCopyVoice').addEventListener('click', () => copyText(document.getElementById('voicePreset').textContent, 'Mô tả chất giọng Lão Tổ 007'));
+    document.getElementById('btnCopyVoiceName').addEventListener('click', () => copyText('Чен Сяоши', 'Tên giọng Чен Сяоши'));
     document.getElementById('btnCopySongNgu').addEventListener('click', () => copyText('/songngu zh', 'Lệnh bật song ngữ /songngu zh'));
   </script>
 </body>
